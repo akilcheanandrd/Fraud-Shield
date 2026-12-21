@@ -1,0 +1,6 @@
+{
+  "name": "FraudShield",
+  "description": "Real-time AI-powered banking fraud detection, ML risk scoring, and human-in-the-loop investigation platform using synthetic transaction data.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

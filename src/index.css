@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #060e24;
+  --color-navy-900: #0c1738;
+  --color-navy-800: #142454;
+  --color-navy-700: #1e3570;
+  --color-navy-600: #2b4c96;
+  --color-accent-600: #4f46e5;
+  --color-accent-700: #4338ca;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f3f5fc;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 12% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 55%),
+      radial-gradient(ellipse 65% 45% at 92% 8%, rgba(6, 182, 212, 0.12) 0%, transparent 52%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(236, 72, 153, 0.08) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 85% 90%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+    background-attachment: fixed;
+    color: #0f172a;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.fs-surface {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 255, 0.96) 100%);
+  border: 1px solid rgba(79, 70, 229, 0.11);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 28px -10px rgba(79, 70, 229, 0.11);
+}
+
+.fs-card-hover {
+  transition: transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 190ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fs-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(79, 70, 229, 0.28);
+  box-shadow:
+    0 14px 32px -10px rgba(79, 70, 229, 0.2),
+    0 4px 10px rgba(15, 23, 42, 0.05);
+}
+
+.fs-hero-gradient {
+  background: linear-gradient(125deg, #1e1b4b 0%, #312e81 30%, #0e7490 68%, #047857 100%);
+}
+
+.fs-sidebar-gradient {
+  background: linear-gradient(175deg, #0b1033 0%, #151c4e 38%, #102a5c 72%, #0a3554 100%);
+}
+
+/* Subtle custom scrollbars */
+.scroll-subtle::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-subtle::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-subtle::-webkit-scrollbar-thumb {
+  background-color: rgba(79, 70, 229, 0.22);
+  border-radius: 999px;
+}
+.scroll-subtle-dark::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-subtle-dark::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-subtle-dark::-webkit-scrollbar-thumb {
+  background-color: rgba(165, 180, 252, 0.28);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-in {
+    animation: fs-fade-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-slide-in {
+    animation: fs-slide-in 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-row-flash {
+    animation: fs-row-flash 2200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-toast-in {
+    animation: fs-toast-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes fs-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fs-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fs-row-flash {
+  0% {
+    background-color: rgba(99, 102, 241, 0.16);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes fs-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
